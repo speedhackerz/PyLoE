@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyloe"
+version = "0.1.0"
+description = "PyLoaderOnEverything - build self-contained Python runtime bundles for many targets"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "GPL-3.0-or-later"}
+authors = [{name = "speedhackerz", email = "speedhackerz@noreply"}]
+maintainers = [{name = "speedhackerz", email = "speedhackerz@noreply"}]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Build Tools",
+]
+dependencies = [
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "textual>=0.70.0",
+  "tomli>=2.0.1; python_version < '3.11'",
+]
+
+[project.urls]
+Homepage = "https://github.com/speedhackerz/PyLoE"
+Repository = "https://github.com/speedhackerz/PyLoE"
+Issues = "https://github.com/speedhackerz/PyLoE/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+compress = ["zstandard>=0.22.0"]
+
+[project.scripts]
+pyloe = "pyloe.cli:main"
+pyloe-tui = "pyloe.tui:app_main"
+pyloe-gui = "pyloe.gui:app_main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
